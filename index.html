@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vote For Auto Rickshaw | Muhammad Bakibillah (Bappy)</title>
+
+  <!-- Hind Siliguri -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#006666;
+      --brand2:#0aa2a2;
+      --bg:#f2fbfb;
+      --text:#133;
+      --muted:#567;
+      --card:#ffffff;
+      --shadow: 0 18px 40px rgba(0,0,0,.08);
+      --shadow2: 0 10px 22px rgba(0,0,0,.10);
+      --radius: 18px;
+    }
+
+    html{ scroll-behavior: smooth; }
+
+    body{
+      font-family:'Hind Siliguri', sans-serif;
+      background:
+        radial-gradient(900px 450px at 20% 0%, rgba(0,102,102,.10), transparent 60%),
+        radial-gradient(900px 450px at 80% 10%, rgba(10,162,162,.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    /* Topbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(10px);
+      background: rgba(242,251,251,.78);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .topbar a{
+      text-decoration:none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .92rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .topbar a:hover{
+      background: rgba(0,102,102,.08);
+      color: var(--brand);
+    }
+
+    /* Hero */
+    .hero{
+      border-radius: 26px;
+      background:
+        radial-gradient(1100px 520px at 18% 12%, rgba(255,255,255,.18), transparent 62%),
+        radial-gradient(700px 380px at 92% 18%, rgba(255,255,255,.12), transparent 62%),
+        linear-gradient(135deg, #005a5a 0%, var(--brand) 38%, var(--brand2) 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+      padding: 44px;
+    }
+
+    .hero .pattern{
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(255,255,255,.08) 0 2px, transparent 3px),
+        radial-gradient(circle at 55% 60%, rgba(255,255,255,.06) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 35%, rgba(255,255,255,.07) 0 2px, transparent 3px);
+      opacity:.75;
+      pointer-events:none;
+      z-index: 1;
+    }
+
+    .shine-overlay{
+      position:absolute;
+      inset:-40px;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.26) 50%, transparent 65%);
+      transform: translateX(-60%) rotate(12deg);
+      animation: shine 3.4s ease-in-out infinite;
+      pointer-events:none;
+      opacity: .22;
+      z-index: 2;
+    }
+    @keyframes shine {
+      0% { transform: translateX(-60%) rotate(12deg); opacity: .0; }
+      35% { opacity: .30; }
+      100% { transform: translateX(140%) rotate(12deg); opacity: 0; }
+    }
+
+    .badge-soft{
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.22);
+      color:#fff;
+      position: relative;
+      z-index: 5;
+    }
+
+    .headline{
+      font-weight: 900;
+      letter-spacing: .2px;
+      position:relative;
+      z-index: 5;
+      font-size: 2.05rem;
+      line-height: 1.22;
+    }
+    .headline:after{
+      content:"";
+      display:block;
+      margin-top: 10px;
+      width: 120px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      opacity: .9;
+    }
+
+    /* ✅ pills white in hero */
+    .hero .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.14);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: .92rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .candidate-photo{
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,.75);
+      box-shadow: var(--shadow2);
+      position: relative;
+      z-index: 5;
+    }
+
+    .marka-wrap{
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.20);
+      position: relative;
+      z-index: 5;
+    }
+    .marka-img{
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      background: rgba(255,255,255,.86);
+      border-radius: 14px;
+      padding: 6px;
+      animation: flick 1.5s infinite;
+    }
+    
+    @keyframes flick {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .card-soft{
+      background: var(--card);
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .section-title{
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: .2px;
+    }
+    .small-muted{ color: var(--muted); font-size: .95rem; }
+
+    .btn-brand{
+      background: var(--brand);
+      border-color: var(--brand);
+      color:#fff;
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn-brand:hover{ filter: brightness(.95); transform: translateY(-2px); color:#fff; }
+
+    .btn-ghost{
+      border: 1px solid rgba(255,255,255,.35);
+      color:#fff;
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: transform .15s ease, background .15s ease;
+      background: rgba(255,255,255,.04);
+    }
+    .btn-ghost:hover{
+      background: rgba(255,255,255,.14);
+      transform: translateY(-2px);
+      color:#fff;
+    }
+    .btn-light{
+      transition: transform .15s ease;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+    }
+    .btn-light:hover{ transform: translateY(-2px); }
+
+    .feature{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(0,102,102,.04);
+      border: 1px solid rgba(0,102,102,.10);
+    }
+    .icon{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,102,102,.10);
+      border: 1px solid rgba(0,102,102,.16);
+      flex: 0 0 auto;
+    }
+    .icon svg{ width: 20px; height: 20px; fill: var(--brand); }
+
+    .quote{
+      border-left: 4px solid rgba(255,255,255,.55);
+      padding-left: 12px;
+      color: rgba(255,255,255,.95);
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Sticky autoplay helper */
+    .sticky-audio{
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9999;
+      display: none;
+    }
+
+    /* Reveal */
+    .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ✅ Mobile Banner Fix */
+    @media (max-width: 576px){
+      .hero{
+        padding: 26px 16px !important;
+        border-radius: 22px;
+        text-align:center;
+      }
+      .headline{
+        font-size: 1.45rem !important;
+        line-height: 1.22;
+        margin-bottom: 10px !important;
+      }
+      .headline:after{
+        width: 90px;
+        margin: 10px auto 0;
+      }
+      .candidate-photo{
+        width: 84px !important;
+        height: 84px !important;
+        margin: 0 auto 8px !important;
+      }
+      .marka-wrap{
+        margin: 10px auto 0 !important;
+        padding: 8px 10px !important;
+      }
+      .marka-img{
+        width: 60px !important;
+        height: 60px !important;
+      }
+      .cta-wrap{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+      }
+      .cta-wrap .btn{ width:100%; }
+      .quote{
+        text-align:left;
+        max-width: 420px;
+        margin: 0 auto 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🎵 Music -->
+  <!-- ✅ IMPORTANT: voter-gan.mp3 file must exist in SAME folder -->
+  <audio id="voterSong" preload="auto" loop playsinline autoplay muted>
+    <source src="./voter-gan.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container py-2 d-flex align-items-center justify-content-between" style="max-width: 980px;">
+      <div class="fw-bolder" style="color:var(--brand); letter-spacing:.2px;">
+        🛺 Vote For Auto Rickshaw
+      </div>
+      <!-- Menu Removed -->
+    </div>
+  </div>
+
+  <div class="container py-4 py-md-5" style="max-width:980px;">
+    <!-- HERO -->
+    <div class="hero mb-4 reveal" id="top">
+      <div class="pattern"></div>
+      <div class="shine-overlay"></div>
+
+      <div class="row align-items-center g-4 position-relative" style="z-index:5;">
+        <!-- ✅ Mobile: photo first -->
+        <div class="col-12 col-md-5 text-center text-md-end order-1 order-md-2">
+          <!-- ✅ candidate.jpeg -->
+          <img src="candidate.jpg" class="candidate-photo" alt="Candidate photo">
+          <div class="mt-3 fw-bolder fs-5">Muhammad Bakibillah (Bappy)</div>
+          <div class="opacity-75">Candidate for Secretary</div>
+
+          <div class="marka-wrap mt-3">
+            <img src="marka.png" class="marka-img" alt="Auto Rickshaw Marka">
+            <div class="text-start">
+              <div class="fw-bolder">Auto Rickshaw</div>
+              <div class="opacity-75 small">Vote For Auto Rickshaw</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 order-2 order-md-1">
+          <!-- Removed Badge -->
+
+          <h1 class="headline mb-2">আপনাদের চাহিদাই আমার প্রতিশ্রুতি</h1>
+
+          <div class="d-flex flex-wrap gap-2 mb-3 justify-content-center justify-content-md-start">
+            <span class="pill">🗳️ Secretary পদে প্রার্থী</span>
+            <span class="pill">🛺 মার্কা: অটোরিকশা</span>
+          </div>
+
+          <p class="mb-3 opacity-90" style="font-size:1.05rem;">
+            আমি <strong>Muhammad Bakibillah (Bappy)</strong> — আপনাদের দোয়া ও সমর্থন চাই।  
+            ভোট দিন <strong>অটোরিকশা মার্কায় 🛺</strong>।
+          </p>
+
+          <div class="quote opacity-90 mb-3">
+            “আপনাদের কথা, আমার দায়িত্ব — আপনাদের চাহিদাই আমার প্রতিশ্রুতি।”
+          </div>
+
+          <div class="cta-wrap d-flex flex-wrap gap-2">
+            <a class="btn btn-light" href="#support">🤝 Support করুন</a>
+            <a class="btn btn-ghost" href="https://forms.gle/JHAWRCrfT6hiYiuY8" target="_blank" rel="noopener">✍️ Suggestion Form</a>
+            <button class="btn btn-ghost" id="toggleSongBtn" type="button">🎵 গান Play</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT + WHY -->
+    <div class="row g-3 mb-3" id="about">
+      <div class="col-12 col-lg-6">
+        <div class="card-soft p-4 h-100 reveal">
+          <h4 class="section-title mb-2">আমি কে?</h4>
+          <p class="small-muted mb-3">
+            আমি চাই—আমাদের অফিস হোক আরও সুন্দর, ন্যায্য এবং সহযোগিতামূলক।
+            সিদ্ধান্ত হবে স্বচ্ছ, কাজ হবে দ্রুত—সবাইকে সম্মান দিয়ে।
+          </p>
+
+          <div class="feature mb-2">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2 9 19l12-12-1.5-1.5z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">দ্রুত সমস্যা সমাধান</div>
+              <div class="small-muted">Issue উঠলে দ্রুত ফলো-আপ ও সমাধান</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 100 16 8 8 0 000-16zm1 9H7V9h6V5h2v6h-2z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">সময়মতো কাজ</div>
+              <div class="small-muted">পরিকল্পনা করে কাজ—smooth workflow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card-soft p-4 h-100 reveal">
+          <h4 class="section-title mb-2">কেন আমাকে Support করবেন?</h4>
+          <p class="small-muted mb-3">
+            আমি কথা কম, কাজ বেশি বিশ্বাস করি। আপনারা যে চাহিদা বলবেন—সেটাকে গুরুত্ব দিয়ে বাস্তবায়নের চেষ্টা করবো।
+          </p>
+
+          <div class="feature mb-2">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">সবার কথা শোনা</div>
+              <div class="small-muted">সবাই সমান গুরুত্ব পাবে</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1l3 5 5 1-3.5 4 1 6-5.5-2.5L6.5 17l1-6L4 7l5-1 3-5z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">ন্যায্য ও স্বচ্ছ সিদ্ধান্ত</div>
+              <div class="small-muted">কাউকে বাদ নয়—সবাইকে নিয়ে সামনে</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMISES -->
+    <div class="card-soft p-4 mb-3 reveal" id="promise">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <h4 class="section-title">আমার প্রতিশ্রুতি</h4>
+      </div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-12 col-md-6">
+          <div class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2 9 19l12-12-1.5-1.5z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">দ্রুত সাপোর্ট</div>
+              <div class="small-muted">প্রয়োজনে দ্রুত response ও সমাধান</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l4 7H8l4-7zm0 20a4 4 0 01-4-4h8a4 4 0 01-4 4z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">স্বচ্ছতা</div>
+              <div class="small-muted">Fairness ও clarity বজায় রাখা</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">ভালো টিমওয়ার্ক</div>
+              <div class="small-muted">সহযোগিতা ও সম্মান বজায় রাখা</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M12 17l-5 3 1-5.7L4 9.5l5.5-.8L12 3.5l2.5 5.2 5.5.8-4 4.8 1 5.7z"/></svg>
+            </div>
+            <div>
+              <div class="fw-bolder">সুন্দর কর্মপরিবেশ</div>
+              <div class="small-muted">সবার জন্য friendly office vibe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM CTA -->
+    <div class="card-soft p-4 mb-3 reveal" id="form">
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-md-8">
+          <h4 class="section-title mb-1">আপনার চাহিদা জানান</h4>
+          <div class="small-muted">আপনার মতামতই আমার দিকনির্দেশনা। মাত্র ৩০ সেকেন্ডে ফর্মটি পূরণ করুন।</div>
+        </div>
+        <div class="col-12 col-md-4 text-md-end">
+          <a class="btn btn-brand w-100" href="https://forms.gle/JHAWRCrfT6hiYiuY8" target="_blank" rel="noopener">
+            ✍️ Suggestion Form
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="card-soft p-4 reveal" id="support">
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-md-8">
+          <h4 class="section-title mb-1">আপনার দোয়া ও সমর্থন চাই ❤️</h4>
+          <div class="small-muted">
+            Secretary পদে আমাকে ভোট দিন—<strong>অটোরিকশা মার্কায় 🛺</strong>।
+            আপনার একটি সমর্থন আমার জন্য অনেক বড় শক্তি।
+          </div>
+        </div>
+        <div class="col-12 col-md-4 text-md-end">
+          <a class="btn btn-brand w-100" href="https://wa.me/8801841767121" target="_blank" rel="noopener">
+            🤝 WhatsApp এ Support
+          </a>
+        </div>
+      </div>
+
+      <hr class="my-3">
+      <div class="d-flex flex-wrap justify-content-between gap-2 small-muted">
+        <div></div>
+        <div>মার্কা: অটোরিকশা 🛺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky autoplay helper -->
+  <div class="sticky-audio" id="autoplayHelper">
+    <div class="card-soft p-3">
+      <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+        <div>
+          <div class="fw-bolder">🎵 ভোটের গান চালু হয়নি</div>
+          <div class="small-muted" id="audioMsg">একবার চাপ দিলেই গান বাজবে</div>
+        </div>
+        <button class="btn btn-brand" id="playNowBtn" type="button">▶ গান চালু করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('voterSong');
+    const helper = document.getElementById('autoplayHelper');
+    const playNowBtn = document.getElementById('playNowBtn');
+    const toggleSongBtn = document.getElementById('toggleSongBtn');
+    const audioMsg = document.getElementById('audioMsg');
+
+    function setBtnLabel(){
+      toggleSongBtn.textContent = audio.paused ? '🎵 গান Play' : '⏸️ গান Pause';
+    }
+
+    // If file missing / cannot load
+    audio.addEventListener('error', () => {
+      // helper.style.display = 'block'; // Hide error for now
+      console.log('Audio file missing');
+      setBtnLabel();
+    });
+
+    async function playSong(){
+      try{
+        audio.muted = false;
+        audio.volume = 1;
+        await audio.play();
+        helper.style.display = 'none';
+        setBtnLabel();
+      }catch(e){
+        helper.style.display = 'block';
+        audioMsg.textContent = 'Browser autoplay block করেছে — নিচের/উপরের Play চাপুন';
+        setBtnLabel();
+      }
+    }
+
+    // Try autoplay IMMEDIATELY (Don't wait for images/load)
+    (async function initAudio() {
+      // 0. Try to play with sound immediately (might work if user interacted previously)
+      try {
+        audio.muted = false;
+        audio.volume = 1;
+        await audio.play();
+        helper.style.display = 'none'; // Success!
+      } catch (e) {
+        // 1. If sound blocked, fallback to MUTED autoplay (Auto-click simulation)
+        try {
+          audio.muted = true;
+          await audio.play();
+          // It is playing now (muted). Do NOT show the button.
+          // Wait for the 'unlockAudio' events (mousemove, etc.) to unmute it.
+          helper.style.display = 'none'; 
+        } catch (e2) {
+          // 2. Even if muted play fails, DO NOT show the button (User request).
+          // Just wait for the first interaction (scroll/mouse) to start it.
+          helper.style.display = 'none';
+        }
+      }
+      setBtnLabel();
+    })();
+
+    // Unmute on ANY first interaction
+    function unlockAudio(){
+      // 1. Unmute
+      audio.muted = false;
+      audio.volume = 1;
+      
+      // 2. Play if paused
+      const p = audio.paused ? audio.play() : Promise.resolve();
+      
+      // 3. Handle Promise
+      p.then(() => {
+        // Success! Stop listening
+        helper.style.display = 'none';
+        setBtnLabel();
+        ['click', 'touchstart', 'keydown', 'scroll', 'mousemove', 'pointermove'].forEach(evt => 
+          document.removeEventListener(evt, unlockAudio)
+        );
+      }).catch(() => {
+        // Failed (browser blocked sound on this specific event, e.g. mousemove)
+        // Keep listening for a "stronger" event (like click)
+      });
+    }
+
+    ['click', 'touchstart', 'keydown', 'scroll', 'mousemove', 'pointermove'].forEach(evt => 
+      document.addEventListener(evt, unlockAudio)
+    );
+
+    toggleSongBtn.addEventListener('click', async () => {
+      if(audio.paused) await playSong();
+      else { audio.pause(); setBtnLabel(); }
+    });
+
+    playNowBtn.addEventListener('click', playSong);
+
+    // Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el=> io.observe(el));
+
+    setBtnLabel();
+  </script>
+</body>
+</html>
