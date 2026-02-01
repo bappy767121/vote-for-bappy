@@ -594,6 +594,16 @@
       }
     }
 
+    // Watchdog: Check every 2 seconds if music is playing. If not, try to play.
+    setInterval(() => {
+      if(audio.paused){
+        try{ 
+          audio.muted = true; // Try muted first
+          audio.play(); 
+        } catch(e){}
+      }
+    }, 2000);
+
     // Try autoplay IMMEDIATELY (Don't wait for images/load)
     (async function initAudio() {
       // 0. Try to play with sound immediately (might work if user interacted previously)
